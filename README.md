@@ -10,14 +10,18 @@ A modern Chrome extension built with Vite, React, and TypeScript that extracts w
 - **SEO Scoring**: Get a comprehensive SEO score (0-100) for your content
 - **Improvement Suggestions**: Receive detailed before/after recommendations
 - **Modern Stack**: Built with Vite, React, TypeScript, and Tailwind CSS
+- **Modern UI**: Clean, spacious design with Material Design icons
+- **Type Safety**: Full TypeScript coverage with proper type definitions
 
 ## 📦 Tech Stack
 
 - **Vite** - Fast build tool and dev server
-- **React 18** - UI framework
+- **React 19** - UI framework
 - **TypeScript** - Type safety
-- **Tailwind CSS** - Utility-first CSS
+- **Tailwind CSS v4** - Utility-first CSS framework
+- **Material Symbols** - Google Material Icons
 - **Turndown** - HTML to Markdown converter
+- **@google/generative-ai** - Official Google Gemini SDK
 - **CRXJS** - Vite plugin for Chrome extensions
 
 ## 🛠️ Development
@@ -38,6 +42,9 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Package for Chrome Web Store deployment
+npm run package
 ```
 
 ### Loading the Extension
@@ -53,33 +60,45 @@ npm run build
 ```
 remark-extension/
 ├── src/
-│   ├── popup/              # Popup UI
-│   │   ├── popup.html
-│   │   ├── popup.tsx
-│   │   ├── App.tsx
-│   │   └── components/
-│   │       ├── ExtractTab.tsx
-│   │       ├── AnalyzeTab.tsx
-│   │       └── SEOResults.tsx
+│   ├── components/         # React components
+│   │   ├── ExtractTab.tsx  # Markdown extraction UI
+│   │   ├── AnalyzeTab.tsx  # SEO analysis UI
+│   │   └── SEOResults.tsx  # SEO results display
 │   ├── content/           # Content script
-│   │   └── content.ts
+│   │   └── content.ts      # Injected into web pages
 │   ├── background/         # Background service worker
-│   │   └── background.ts
-│   ├── utils/              # Utilities
-│   │   ├── markdown-converter.ts
-│   │   └── seo-analyzer.ts
-│   ├── manifest.json       # Extension manifest
-│   └── index.css           # Tailwind CSS
+│   │   └── background.ts   # Handles downloads
+│   ├── utils/              # Utility functions
+│   │   ├── markdown-converter.ts  # HTML to Markdown
+│   │   └── seo-analyzer.ts        # AI SEO analysis
+│   ├── types/              # TypeScript type definitions
+│   │   ├── extract.ts
+│   │   ├── seo.ts
+│   │   └── index.ts
+│   ├── App.tsx             # Main app component
+│   ├── main.tsx            # React entry point
+│   ├── index.html          # HTML entry point
+│   ├── index.css           # Tailwind CSS styles
+│   └── manifest.json       # Extension manifest
 ├── public/
-│   └── icons/              # Extension icons
+│   └── icons/              # Extension icons (16, 48, 128)
+├── dist/                   # Build output (generated)
 ├── vite.config.ts          # Vite configuration
 ├── tailwind.config.js      # Tailwind configuration
-└── package.json
+├── package.json
+└── manifest.json           # Root manifest (used by build)
 ```
 
 ## 🎨 Styling
 
-This project uses Tailwind CSS for styling. The configuration is in `tailwind.config.js`.
+This project uses **Tailwind CSS v4** for styling with a modern, Mac-app inspired design:
+- Clean, spacious interface
+- Professional typography hierarchy
+- Material Design icons (Google Material Symbols)
+- Smooth animations and transitions
+- Custom color palette with primary purple/violet theme
+
+The configuration is in `tailwind.config.js` and `src/index.css`.
 
 ## 🔑 API Keys
 
@@ -89,7 +108,7 @@ This project uses Tailwind CSS for styling. The configuration is in `tailwind.co
 
 ### Google Gemini
 - Get your API key from: https://makersuite.google.com/app/apikey
-- Supported models: Gemini 1.5 Pro, Gemini 1.5 Flash, Gemini 1.0 Pro
+- Supported models: Gemini 2.5 Pro, Gemini 2.5 Flash
 
 **Note**: API keys are stored locally in your browser and never shared.
 
@@ -130,6 +149,37 @@ This project uses Tailwind CSS for styling. The configuration is in `tailwind.co
 
 - Make sure you're on a regular website (not chrome:// pages)
 - Try refreshing the page and extracting again
+
+### API Key Issues
+
+- Verify your API key is correct and has sufficient credits
+- For OpenAI: Check your API key at https://platform.openai.com/api-keys
+- For Gemini: Check your API key at https://makersuite.google.com/app/apikey
+- Ensure the selected model is available for your API key
+
+## 🚀 Deployment
+
+To deploy to the Chrome Web Store:
+
+1. **Build and package:**
+   ```bash
+   npm run package
+   ```
+   This creates `remark-extension.zip` ready for upload.
+
+2. **Upload to Chrome Web Store:**
+   - Go to https://chrome.google.com/webstore/devconsole
+   - Click "New Item"
+   - Upload the ZIP file
+   - Fill out the store listing (see `STORE_LISTING.md` for ready-to-use descriptions)
+   - Submit for review
+
+For detailed deployment instructions, see [`DEPLOYMENT.md`](./DEPLOYMENT.md).
+
+## 📚 Additional Documentation
+
+- [`DEPLOYMENT.md`](./DEPLOYMENT.md) - Complete deployment guide
+- [`STORE_LISTING.md`](./STORE_LISTING.md) - Chrome Web Store listing content
 
 ## 📄 License
 
