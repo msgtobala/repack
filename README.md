@@ -114,23 +114,150 @@ The configuration is in `tailwind.config.js` and `src/index.css`.
 
 ## 📝 Usage
 
-### Extracting Markdown
+### Getting Started
 
-1. Navigate to any web page
-2. Click the Re:Mark extension icon
-3. Click "Extract as Markdown" in the Extract tab
-4. Preview the extracted content
-5. Click "Save Markdown" to download the file
+1. **Install the Extension**
+   - Install from Chrome Web Store
 
-### Analyzing SEO
+2. **Pin the Extension** (Recommended)
+   - Click the puzzle icon in Chrome toolbar
+   - Find "Re:Mark" and click the pin icon
+   - This makes the extension easily accessible
 
-1. First, extract markdown from a page
-2. Switch to the "Analyze" tab
-3. Select your model provider (OpenAI or Google Gemini)
-4. Choose a model
-5. Enter your API key
-6. Click "Analyze SEO"
-7. View your SEO score and improvement suggestions
+### Extracting Markdown from Web Pages
+
+**Step-by-Step Guide:**
+
+1. **Navigate to any web page** you want to extract
+   - Works on most websites (news articles, blog posts, documentation, etc.)
+   - Does not work on Chrome internal pages (chrome://, chrome-extension://)
+
+2. **Open the Extension**
+   - Click the Re:Mark icon in your Chrome toolbar
+   - The extension popup will open
+
+3. **Extract Content**
+   - You'll be on the "Extract" tab by default
+   - Click the **"Extract as Markdown"** button
+   - Wait a few seconds while the extension processes the page
+   - The extension will scroll through the page to capture all content
+
+4. **Preview the Results**
+   - The extracted Markdown will appear in the preview area
+   - You can see the character count at the top right
+   - Review the content to ensure it captured what you need
+
+5. **Save the File**
+   - Click **"Save Markdown"** to download the file
+   - The file will be named: `remark-[domain]-[timestamp].md`
+   - The file includes:
+     - Page title as heading
+     - Source URL
+     - Extraction date
+     - Clean Markdown content
+
+**Tips:**
+- The extension automatically removes ads, navigation, and unwanted elements
+- Content structure (headings, lists, links) is preserved
+- Works best on content-focused pages (articles, blog posts, documentation)
+
+### Analyzing SEO with AI
+
+**Prerequisites:**
+- You need an API key from either OpenAI or Google Gemini
+- You must first extract markdown from a page (see above)
+
+**Step-by-Step Guide:**
+
+1. **Extract Content First**
+   - Follow the steps above to extract markdown from a page
+   - The extracted content is automatically saved for analysis
+
+2. **Switch to Analyze Tab**
+   - Click the **"Analyze"** tab in the extension popup
+
+3. **Configure AI Settings**
+   - **Select Provider**: Choose between OpenAI (GPT) or Google Gemini
+   - **Choose Model**: 
+     - OpenAI: GPT-4o (recommended), GPT-4 Turbo, or GPT-3.5 Turbo
+     - Gemini: Gemini 2.5 Pro or Gemini 2.5 Flash
+   - **Enter API Key**: Paste your API key
+     - Your API key is stored locally and never shared
+     - Settings are saved automatically
+
+4. **Run Analysis**
+   - Click **"Analyze SEO"** button
+   - Wait 10-30 seconds while AI analyzes your content
+   - A loading indicator will show progress
+
+5. **Review Results**
+   - **SEO Score**: See your overall score (0-100)
+     - 80+: Excellent
+     - 60-79: Good
+     - Below 60: Needs improvement
+   - **Improvements**: Scroll through detailed recommendations
+     - Each improvement shows:
+       - Category (e.g., "Title and Meta Descriptions")
+       - Issue description
+       - Recommendation
+       - Before/After examples (when available)
+
+**Understanding SEO Analysis:**
+
+The AI analyzes your content across multiple categories:
+- **Title and Meta Descriptions**: Optimization for search engines
+- **Heading Structure**: Proper H1-H6 hierarchy
+- **Content Quality**: Keyword usage and relevance
+- **Links**: Internal and external link optimization
+- **Images**: Alt text and image optimization
+- **Content Length**: Appropriate length for topic
+- **Readability**: Content structure and flow
+- **Mobile Considerations**: Mobile-friendly content structure
+
+**Tips:**
+- Use GPT-4o or Gemini 2.5 Pro for more detailed analysis
+- Use GPT-3.5 Turbo or Gemini 2.5 Flash for faster, cheaper analysis
+- Review each improvement suggestion carefully
+- Apply the "After" examples to improve your content
+
+### Workflow Examples
+
+**Example 1: Content Creator Workflow**
+1. Write a blog post on your website
+2. Extract the post as Markdown using Re:Mark
+3. Analyze the SEO to identify improvements
+4. Update your content based on recommendations
+5. Re-analyze to see improved score
+
+**Example 2: Competitor Analysis**
+1. Visit a competitor's blog post
+2. Extract their content as Markdown
+3. Analyze their SEO strategy
+4. Learn from their optimization techniques
+
+**Example 3: Documentation Extraction**
+1. Navigate to technical documentation
+2. Extract as Markdown for offline reference
+3. Save multiple pages for a complete guide
+4. Optionally analyze SEO if it's public-facing content
+
+### Best Practices
+
+- **For Extraction**:
+  - Extract from content-focused pages for best results
+  - Review the preview before saving
+  - Use descriptive filenames (the extension auto-generates them)
+
+- **For SEO Analysis**:
+  - Extract content first, then analyze
+  - Use higher-tier models (GPT-4o, Gemini 2.5 Pro) for detailed analysis
+  - Review all improvement suggestions, not just the score
+  - Apply changes incrementally and re-analyze
+
+- **API Key Management**:
+  - Keep your API keys secure
+  - Monitor your API usage to avoid unexpected charges
+  - Use lower-tier models for testing, higher-tier for final analysis
 
 ## 🐛 Troubleshooting
 
@@ -167,20 +294,6 @@ To deploy to the Chrome Web Store:
    ```
    This creates `remark-extension.zip` ready for upload.
 
-2. **Upload to Chrome Web Store:**
-   - Go to https://chrome.google.com/webstore/devconsole
-   - Click "New Item"
-   - Upload the ZIP file
-   - Fill out the store listing (see `STORE_LISTING.md` for ready-to-use descriptions)
-   - Submit for review
-
-For detailed deployment instructions, see [`DEPLOYMENT.md`](./DEPLOYMENT.md).
-
-## 📚 Additional Documentation
-
-- [`DEPLOYMENT.md`](./DEPLOYMENT.md) - Complete deployment guide
-- [`STORE_LISTING.md`](./STORE_LISTING.md) - Chrome Web Store listing content
-
 ## 📄 License
 
-MIT License - feel free to use and modify as needed.
+MIT License
